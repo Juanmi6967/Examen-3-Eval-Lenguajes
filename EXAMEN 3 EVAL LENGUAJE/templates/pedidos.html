@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Pedidos</h2>
+
+<form method="POST" action="/pedidos/add">
+    <select name="cliente_id">
+        {% for c in clientes %}
+            <option value="{{ c[0] }}">{{ c[1] }}</option>
+        {% endfor %}
+    </select>
+
+    <input name="descripcion" placeholder="Descripción" required>
+
+    <button type="submit">Añadir pedido</button>
+</form>
+
+<table>
+<tr><th>ID</th><th>Cliente ID</th><th>Descripción</th><th>Estado</th><th>Acción</th></tr>
+{% for p in pedidos %}
+<tr>
+    <td>{{ p[0] }}</td>
+    <td>{{ p[1] }}</td>
+    <td>{{ p[2] }}</td>
+    <td>{{ p[3] }}</td>
+    <td><a href="/pedidos/delete/{{ p[0] }}">Eliminar</a></td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}
+``

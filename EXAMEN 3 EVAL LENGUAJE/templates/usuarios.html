@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Usuarios</h2>
+
+<form method="POST" action="/usuarios/add">
+    <input name="nombre" placeholder="Nombre" required>
+    <input name="email" placeholder="Email" required>
+    <input name="password" placeholder="Contraseña" required>
+    <button type="submit">Añadir</button>
+</form>
+
+<table>
+<tr><th>ID</th><th>Nombre</th><th>Email</th><th>Acción</th></tr>
+{% for u in usuarios %}
+<tr>
+    <td>{{ u[0] }}</td>
+    <td>{{ u[1] }}</td>
+    <td>{{ u[2] }}</td>
+    <td><a href="/usuarios/delete/{{ u[0] }}">Eliminar</a></td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

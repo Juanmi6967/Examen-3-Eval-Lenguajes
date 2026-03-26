@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestor SaaS</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Gestor SaaS</h1>
+
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/usuarios">Usuarios</a>
+        <a href="/proyectos">Proyectos</a>
+        <a href="/categorias">Categorías</a>
+        <a href="/tareas">Tareas</a>
+        <a href="/clientes">Clientes</a>
+        <a href="/pedidos">Pedidos</a>
+
+        {% if session.usuario %}
+            <span>Hola, {{ session.usuario }}</span>
+            <a href="/logout">Salir</a>
+        {% else %}
+            <a href="/login">Login</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>
